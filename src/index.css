@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/* -----------------------------------------------------------------------
+   Design tokens
+   These power every "brand-*" / "navy-*" color class, the two custom
+   shadows, the display font, and the fade-in animations used throughout
+   the app. Without this block none of those classes generate any CSS,
+   which is why cards/buttons/badges were showing up with no border,
+   shadow, or color anywhere in the app.
+----------------------------------------------------------------------- */
+@theme {
+  --color-brand-50: #f5f3ff;
+  --color-brand-100: #ede9fe;
+  --color-brand-200: #ddd6fe;
+  --color-brand-300: #c4b5fd;
+  --color-brand-400: #a78bfa;
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #7c3aed;
+  --color-brand-700: #6d28d9;
+  --color-brand-800: #5b21b6;
+  --color-brand-900: #4c1d95;
+
+  --color-navy-800: #1e293b;
+  --color-navy-900: #0f172a;
+
+  --shadow-brand: 0 10px 22px -6px rgb(124 58 237 / 0.35);
+  --shadow-soft: 0 4px 24px -4px rgb(15 23 42 / 0.08);
+
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-fade-in: fade-in 0.3s ease-out both;
+  --animate-fade-in-up: fade-in-up 0.4s ease-out both;
+  --animate-fade-in-down: fade-in-down 0.4s ease-out both;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in-down {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+body {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  @apply text-slate-800 bg-slate-50;
+}
+
+/* -----------------------------------------------------------------------
+   Reusable component classes (Tailwind's @layer components + @apply).
+   Every "card", "btn-*", "badge-*", "input", and "sidebar-link" class used
+   across the app resolves here.
+----------------------------------------------------------------------- */
+@layer components {
+  .card {
+    @apply bg-white rounded-xl border border-slate-200 shadow-sm;
+  }
+  .card-hover {
+    @apply transition-shadow duration-200 hover:shadow-md hover:border-slate-300;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 bg-brand-600 text-white
+      font-medium px-5 py-2.5 rounded-lg shadow-[var(--shadow-brand)]
+      hover:bg-brand-700 active:scale-[0.98] transition-all duration-150
+      disabled:opacity-50 disabled:pointer-events-none disabled:active:scale-100;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-1.5 border border-slate-300
+      text-slate-700 font-medium px-5 py-2.5 rounded-lg bg-white
+      hover:bg-slate-50 hover:border-slate-400 active:scale-[0.98]
+      transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none disabled:active:scale-100;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 text-slate-600 font-medium
+      px-3 py-2 rounded-lg hover:bg-slate-100 transition-colors duration-150;
+  }
+
+  .badge-brand {
+    @apply inline-flex items-center gap-1 bg-brand-50 text-brand-700 text-xs font-semibold px-2.5 py-1 rounded-full;
+  }
+  .badge-danger {
+    @apply inline-flex items-center bg-rose-500 text-white text-xs font-semibold px-2 py-0.5 rounded-full;
+  }
+
+  .input {
+    @apply w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm text-slate-800
+      placeholder:text-slate-400 bg-white
+      focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500
+      transition-colors duration-150;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 text-sm font-medium
+      hover:bg-white/5 hover:text-white transition-colors duration-150;
+  }
+  .sidebar-link-active {
+    @apply bg-brand-600 text-white hover:bg-brand-600 hover:text-white;
+  }
+
+  .glass {
+    @apply bg-white/80 backdrop-blur-md;
+  }
+  .prose-content {
+    @apply text-slate-700 leading-relaxed;
+  }
+}
